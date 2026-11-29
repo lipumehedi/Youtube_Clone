@@ -24,7 +24,7 @@
             padding: 2px 8px 10px;
         }
 
-        .sidebar .menu-btn {
+        .top-bar .menu-btn {
             background: none;
             border: none;
             color: #fff;
@@ -34,11 +34,11 @@
             border-radius: 50%;
         }
 
-        .sidebar .menu-btn:hover {
+        .top-bar .menu-btn:hover {
             background-color: #272727;
         }
 
-        .sidebar  .logo {
+        .top-bar .logo {
             display: flex;
             flex-direction: row;
             align-items: center;
@@ -46,7 +46,7 @@
             text-decoration: none;
         }
 
-        .sidebar  .logo-icon {
+        .top-bar .logo-icon {
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -59,7 +59,7 @@
             border-radius: 6px;
         }
 
-        .sidebar .logo-text {
+        .top-bar .logo-text {
             color: #fff;
             font-size: 19px;
             font-weight: bold;
@@ -73,10 +73,9 @@
 
     <!-- LEFT SIDEBAR -->
 
-    <aside class="sidebar">
-
+    <div class="top-bar">
         <div class="sidebar-logo">
-            <button class="menu-btn" aria-label="Menu">
+            <button type="button" class="menu-btn" id="menu-btn" aria-label="Menu">
                 <i class="fa-solid fa-bars"></i>
             </button>
             <a href="/" class="logo">
@@ -84,10 +83,13 @@
                 <span class="logo-text">LipuTube</span>
             </a>
         </div>
+    </div>
 
-        <a href="/">Home</a>
-        <a href="#">Shorts</a>
-        <a href="#">Subscriptions</a>
+    <aside class="sidebar">
+
+        <a href="/"><img class="side-icon invert" src="https://raw.githubusercontent.com/google/material-design-icons/master/symbols/web/home/materialsymbolsoutlined/home_24px.svg" alt=""><span>Home</span></a>
+        <a href="#"><img class="side-icon" src="https://cdn.simpleicons.org/youtubeshorts/white" alt=""><span>Shorts</span></a>
+        <a href="#"><img class="side-icon invert" src="https://raw.githubusercontent.com/google/material-design-icons/master/symbols/web/subscriptions/materialsymbolsoutlined/subscriptions_24px.svg" alt=""><span>Subscriptions</span></a>
 
     </aside>
 
@@ -156,15 +158,53 @@
                     <i class="fa-regular fa-bell"></i>
                 </button>
 
-                <div
-                    class="profile"
-                    role="button"
-                    tabindex="0"
-                    aria-label="User profile"
-                    title="User profile"
-                >
-                    M
+                {% if user.is_authenticated %}
+
+                <div class="profile-wrapper">
+
+                    <div
+                        class="profile"
+                        id="profile-btn"
+                        role="button"
+                        tabindex="0"
+                        aria-label="User profile"
+                        title="User profile"
+                    >
+                        {{ user.username|first|upper }}
+                    </div>
+
+                    <div class="profile-popup" id="profile-popup">
+
+                        <div class="popup-header">
+                            <div class="profile profile-big">{{ user.username|first|upper }}</div>
+                            <div class="popup-user-info">
+                                <p class="popup-username">{{ user.username }}</p>
+                                <p class="popup-email">{{ user.email }}</p>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <form action="{% url 'logout' %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="popup-item">
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                                <span>Sign out</span>
+                            </button>
+                        </form>
+
+                    </div>
+
                 </div>
+
+                {% else %}
+
+                <a href="{% url 'user_login' %}" class="signin-btn">
+                    <i class="fa-regular fa-circle-user"></i>
+                    <span>Sign in</span>
+                </a>
+
+                {% endif %}
 
             </div>
 
@@ -181,6 +221,8 @@
         </main>
 
     </div>
+
+    <script src="{% static 'js/main.js' %}"></script>
 
 </body>
 </html>
