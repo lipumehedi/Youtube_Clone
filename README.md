@@ -4,7 +4,7 @@ A YouTube-inspired video-sharing web application built with Django, HTML, CSS, a
 
 Djangoを使用して、YouTubeを参考にした動画共有Webアプリケーションを開発する学習プロジェクトです。PythonとDjangoによるフルスタック開発の基礎を実践的に学んでいます。
 
-### Homepage
+## Homepage
 
 The homepage features a dark theme inspired by YouTube, including a sidebar with a custom "LipuTube" logo, a search bar, category filter chips, microphone and notification icons, and a database-driven video grid.
 
@@ -12,30 +12,35 @@ The homepage features a dark theme inspired by YouTube, including a sidebar with
 
 - YouTube-inspired dark homepage UI with custom LipuTube branding
 - Sidebar navigation with Home, Trending, and Library
-- Database-driven video grid — videos are stored in PostgreSQL using `Channel` and `VideoContent` models and rendered as cards with thumbnail, title, and channel name
-- Category filter chips loaded from the database (`TagTitles`), sticky at the top while scrolling
+- Collapsible sidebar toggled with JavaScript
+- Database-driven video grid — videos are stored in PostgreSQL using Channel and VideoContent models and rendered as cards with thumbnail, title, and channel name
+- Category filter chips loaded from the database (TagTitles), sticky at the top while scrolling
 - Videos wrap automatically, 3 per row on desktop
 - Shorts section on the homepage
 - Search interface with a microphone (voice search) button
+- User authentication — login and logout using Django's built-in User model, with a separate Profile model (OneToOne) that stores a profile picture URL
+- Profile popup in the navbar showing the user's avatar, username, and email, with a sign-out option
+- Root URL redirects to the home page
 - Responsive layout for desktop and mobile screens
-- Django project structure with separate apps: `home`, `main`, `shorts`, and `video`
-- Environment variable configuration using `.env`
+- Django project structure with separate apps: accounts, home, main, shorts, and video
+- Environment variable configuration using .env
 
-*Note: This is a learning project. Videos are currently managed through the Django shell and pgAdmin. User authentication and video uploads are planned as future development.*
+Note: This is a learning project. Videos are currently managed through the Django shell and pgAdmin. Video uploads are planned as future development.
 
 ## Tech Stack
 
-- **Language:** Python, HTML, CSS, JavaScript
-- **Framework:** Django
-- **Database:** PostgreSQL
-- **Frontend:** HTML5, CSS3, JavaScript
-- **Tools:** Git, GitHub, VS Code, PyCharm
-- **Configuration:** Environment variables using `.env`
+- Language: Python, HTML, CSS, JavaScript
+- Framework: Django
+- Database: PostgreSQL
+- Frontend: HTML5, CSS3, JavaScript
+- Tools: Git, GitHub, VS Code, PyCharm
+- Configuration: Environment variables using .env
 
 ## Project Structure
 
-```text
+```
 Youtube_Clone/
+├── accounts/
 ├── config/
 │   ├── settings.py
 │   ├── urls.py
@@ -110,7 +115,9 @@ python manage.py runserver
 
 Open the following URL in your browser:
 
+```
 http://127.0.0.1:8000/
+```
 
 ## Security
 
@@ -123,6 +130,7 @@ http://127.0.0.1:8000/
 - Understand Django project and app structure.
 - Practice URL routing, views, and templates.
 - Learn database models and Django ORM.
+- Learn user authentication and authorization in Django.
 - Improve frontend integration with Django.
 - Practice Git and GitHub version control.
 - Build practical projects for a Full Stack Software Engineer portfolio.
@@ -133,7 +141,7 @@ I am an aspiring Full Stack Software Engineer based in Japan, learning Python, D
 
 I am interested in building practical web applications and improving my full stack development skills through hands-on projects.
 
-- **GitHub:** [lipumehedi](https://github.com/lipumehedi)
+GitHub: [lipumehedi](https://github.com/lipumehedi)
 
 ## Disclaimer
 
