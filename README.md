@@ -6,11 +6,11 @@ Djangoを使用して、YouTubeを参考にした動画共有Webアプリケー�
 
 ## Homepage
 
-The homepage features a dark theme inspired by YouTube, including a sidebar with a custom "LipuTube" logo, a search bar, category filter chips, microphone and notification icons, and a database-driven video grid.
+The homepage features a dark theme inspired by YouTube, including a sidebar with a custom "YouTube" logo, a search bar, category filter chips, microphone and notification icons, and a database-driven video grid.
 
 ## Features
 
-- YouTube-inspired dark homepage UI with custom LipuTube branding
+- YouTube-inspired dark homepage UI with custom YouTube branding
 - Sidebar navigation with Home, Trending, and Library
 - Collapsible sidebar toggled with JavaScript
 - Database-driven video grid — videos are stored in PostgreSQL using Channel and VideoContent models and rendered as cards with thumbnail, title, and channel name
