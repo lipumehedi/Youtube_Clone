@@ -321,6 +321,8 @@ body.sidebar-collapsed .right-section {
 .country-code {
     font-size: 10px;
     color: #aaaaaa;
-    margin-left: 3px;
-    font-weight: normal;
+    margin-left: 1px;
+
+    align-self: flex-start;
+    margin-top: 3px;
 }
