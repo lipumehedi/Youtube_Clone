@@ -91,3 +91,44 @@ body {
 .login-container button:hover {
     background-color: #1d4ed8;
 }
+
+/* Password show/hide toggle (login.js) */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 44px;
+}
+
+#togglePassword {
+    position: absolute;
+    right: 10px;
+    top: 23px;
+    transform: translateY(-50%);
+    width: auto;
+    background: none;
+    color: #6b7280;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+#togglePassword:hover {
+    background: none;
+    color: #111;
+}
+
+#togglePassword svg[hidden] {
+    display: none;
+}
+
+/* Login error message spacing (Sir's span: style="color: red") */
+
+.login-container form span {
+    display: block;
+    margin: -10px 0 16px;
+}
